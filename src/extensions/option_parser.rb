@@ -2,7 +2,6 @@ require "optparse"
 
 class OptionParser
   def summarize_without(switches_to_skip = [])
-    binding.irb
     skip_switches_long = _to_skip_hash(switches_to_skip, :long)
     skip_switches_short = _to_skip_hash(switches_to_skip, :short)
 
@@ -30,8 +29,6 @@ class OptionParser
         switch_text = switch.send(switch_type)
 
         next unless switch_text
-        puts switch.switch_name
-        binding.irb
         next unless to_skip.include?(switch.switch_name)
 
         switch_text.each { h[it] = true }

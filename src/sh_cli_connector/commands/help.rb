@@ -166,8 +166,6 @@ module Foobara
           def print_global_options
             parser = request.globalish_parser.parser
 
-            binding.irb
-
             output.puts
             output.puts "Global options:"
             output.puts

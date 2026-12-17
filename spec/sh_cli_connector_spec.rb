@@ -78,18 +78,18 @@ RSpec.describe Foobara::CommandConnectors::ShCliConnector do
         # TODO: register help with the CLI serializer
         expect(response.body).to include("Usage: test-cli [GLOBAL_OPTIONS]")
         expect(response.body).to include("Available actions")
-        expect(response.body).to include("--stdin")
+        expect(response.body).to include("--verbose")
       end
 
       context "with help action" do
         let(:argv) { ["help"] }
 
-        it "performs the help action", :focus do
+        it "performs the help action" do
           expect(response.request.action).to eq("help")
           # TODO: register help with the CLI serializer
           expect(response.body).to include("Usage: test-cli [GLOBAL_OPTIONS]")
           expect(response.body).to include("Available actions")
-          expect(response.body).to include("--stdin")
+          expect(response.body).to include("--verbose")
         end
 
         context "when verbose" do
@@ -348,7 +348,7 @@ RSpec.describe Foobara::CommandConnectors::ShCliConnector do
         # TODO: register help with the CLI serializer
         expect(response.body).to include("Usage: test-cli [GLOBAL_OPTIONS]")
         expect(response.body).to include("Available actions")
-        expect(response.body).to include("--stdin")
+        expect(response.body).to include("--verbose")
       end
     end
 

@@ -139,8 +139,6 @@ module Foobara
 
             result = action_parser.parse(result.remainder, starting_action:)
 
-            binding.pry
-
             self.action = result.action
             self.argument = result.argument
             self.action_options = result.parsed
