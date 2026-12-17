@@ -1,3 +1,7 @@
+## [1.1.5] - 2026-12-17
+
+- Hide lesser-used/broken options from help output unless using --verbose
+
 ## [1.1.4] - 2026-04-01
 
 - Fix bug where authentication errors were not being handled

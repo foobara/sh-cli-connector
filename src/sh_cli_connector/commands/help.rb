@@ -53,6 +53,7 @@ module Foobara
             else
               print_usage_without_argument
             end
+
             "Usage: #{program_name}"
           end
 
@@ -163,10 +164,29 @@ module Foobara
           end
 
           def print_global_options
+            parser = request.globalish_parser.parser
+
             output.puts
             output.puts "Global options:"
             output.puts
-            output.puts request.globalish_parser.parser.summarize
+
+            if verbose?
+              output.puts parser.summarize
+            else
+              output.puts parser.summarize_without(verbose_globalish_options)
+            end
+          end
+
+          def verbose_globalish_options
+            [
+              "output-format",
+              "input-format",
+              "stdin",
+              "entity-depth",
+              "atomic",
+              "aggregate",
+              "record-store"
+            ]
           end
 
           def print_command_description
@@ -188,6 +208,9 @@ module Foobara
           def output_string
             output.string
           end
+
+          def globalish_options = request.globalish_options
+          def verbose? = globalish_options[:verbose]
         end
       end
     end
