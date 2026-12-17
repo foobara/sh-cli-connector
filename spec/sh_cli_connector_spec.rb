@@ -621,5 +621,25 @@ RSpec.describe Foobara::CommandConnectors::ShCliConnector do
         expect(response.body).to eq("")
       end
     end
+
+    context "when asking for help with no connected commands" do
+      let(:argv) { ["help"] }
+
+      def connect_command
+      end
+
+      it "omits the commands section" do
+        expect(response.body).to include("Available actions")
+        expect(response.body).to_not include("Available commands:")
+      end
+    end
+
+    context "when asking for help with a connected command" do
+      let(:argv) { ["help"] }
+
+      it "still lists commands" do
+        expect(response.body).to include("Available commands:", "SomeCommand")
+      end
+    end
   end
 end

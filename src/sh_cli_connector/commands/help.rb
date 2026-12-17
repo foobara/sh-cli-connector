@@ -25,7 +25,7 @@ module Foobara
                 end
               else
                 print_available_actions
-                print_available_commands
+                print_available_commands if command_registry.all_transformed_command_classes.any?
               end
 
               print_global_options
