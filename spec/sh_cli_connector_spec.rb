@@ -92,6 +92,13 @@ RSpec.describe Foobara::CommandConnectors::ShCliConnector do
           expect(response.body).to include("--verbose")
         end
 
+        it "hides the verbose-only global options" do
+          expect(response.body).to include("--help", "--verbose")
+          expect(response.body).to_not include("--format")
+          expect(response.body).to_not include("--list")
+          expect(response.body).to_not include("--stdin")
+        end
+
         context "when verbose" do
           let(:argv) { ["help", "--verbose"] }
 
@@ -100,6 +107,10 @@ RSpec.describe Foobara::CommandConnectors::ShCliConnector do
             expect(response.body).to include("Usage: test-cli [GLOBAL_OPTIONS]")
             expect(response.body).to include("Available actions")
             expect(response.body).to include("--stdin")
+          end
+
+          it "shows the format and list options" do
+            expect(response.body).to include("--format", "--list")
           end
         end
       end
