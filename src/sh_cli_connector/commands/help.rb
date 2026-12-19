@@ -179,6 +179,8 @@ module Foobara
 
           def verbose_globalish_options
             [
+              "format",
+              "list",
               "output-format",
               "input-format",
               "stdin",
